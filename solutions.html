@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solutions & Devis | Startek Agency</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +13,7 @@
             <img src="logo.png" alt="Logo Startek Agency">
             <span>STARTEK AGENCY <small>INNOVER • DÉVELOPPER • PROTÉGER</small></span>
         </a>
-        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <button class="menu-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
         <nav id="mainNav">
             <a href="index.html">Accueil</a>
             <a href="apropos.html">La Startup</a>
@@ -23,56 +24,79 @@
     </header>
 
     <section class="page-hero">
-        <span class="tag">Innovation & Accompagnement</span>
-        <h1>Nos solutions phares & <span>Configurateur de projet</span></h1>
-        <p>Découvrez nos outils conçus pour le terrain à Goma et préparez votre demande d'accompagnement sur-mesure.</p>
+        <span class="tag"><i class="fa-solid fa-tags"></i> Innovation & Tarifs accessibles</span>
+        <h1>Nos solutions phares & <span>Simulateur de projet</span></h1>
+        <p>Découvrez nos outils conçus pour le terrain à Goma et estimez instantanément le coût de votre projet.</p>
     </section>
 
     <section>
         <div class="grid-2">
-            <div class="card" style="border-top:5px solid var(--logo-blue);">
-                <span class="tag" style="background:var(--logo-blue-light); color:var(--logo-blue); border-color:var(--logo-blue); margin-bottom:10px;">⭐ Produit Phare</span>
-                <h3>Shop Manager — Gestion Commerciale</h3>
-                <p style="margin:12px 0;">Notre solution dédiée aux boutiques, dépôts et commerces de Goma pour piloter leur activité sans erreur :</p>
-                <ul style="margin-left:20px; color:var(--muted); margin-bottom:20px;">
-                    <li>Suivi des entrées et sorties de stock en temps réel</li>
-                    <li>Édition rapide des reçus et factures clients</li>
-                    <li>Calcul automatique des bénéfices journaliers</li>
-                    <li>Fonctionne même sans connexion internet permanente</li>
-                </ul>
-                <a href="contact.html" class="btn btn-primary">Demander une démonstration</a>
+            <div class="card">
+                <div>
+                    <span class="tag" style="background:rgba(27,117,188,0.12); color:var(--logo-blue); border-color:var(--logo-blue); margin-bottom:12px;"><i class="fa-solid fa-star"></i> Produit Phare</span>
+                    <h3>Shop Manager — Gestion Commerciale</h3>
+                    <p style="margin:12px 0;">Notre solution dédiée aux boutiques, dépôts et commerces de Goma pour piloter leur activité sans erreur :</p>
+                    <ul style="list-style:none; color:var(--muted); display:flex; flex-direction:column; gap:10px; margin-bottom:22px;">
+                        <li><i class="fa-solid fa-circle-check" style="color:var(--logo-blue); margin-right:8px;"></i> Suivi des entrées et sorties de stock en temps réel</li>
+                        <li><i class="fa-solid fa-circle-check" style="color:var(--logo-blue); margin-right:8px;"></i> Édition rapide des reçus et factures clients</li>
+                        <li><i class="fa-solid fa-circle-check" style="color:var(--logo-blue); margin-right:8px;"></i> Calcul automatique des bénéfices journaliers</li>
+                        <li><i class="fa-solid fa-circle-check" style="color:var(--logo-blue); margin-right:8px;"></i> Fonctionne même sans connexion internet permanente</li>
+                    </ul>
+                </div>
+                <a href="contact.html" class="btn btn-primary"><i class="fa-solid fa-desktop"></i> Demander une démonstration</a>
             </div>
 
             <div class="box-form">
-                <h3 style="color:var(--logo-navy); margin-bottom:15px;">⚙️ Configurer votre projet</h3>
-                <div class="form-group">
-                    <label>Quel service souhaitez-vous ?</label>
-                    <select id="serviceType" onchange="preparerProjet()">
-                        <option value="Bureautique & Traitement de documents">Pack Bureautique / Saisie & Mise en page</option>
-                        <option value="Audit & Sécurisation Cybersécurité">Audit & Sécurisation Cybersécurité</option>
-                        <option value="Site Web Vitrine Professionnel">Site Web Vitrine Professionnel</option>
-                        <option value="Logiciel de Gestion / Shop Manager">Logiciel de Gestion / Shop Manager</option>
-                        <option value="Site E-commerce ou Application sur-mesure">Site E-commerce ou Application sur-mesure</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Délai souhaité :</label>
-                    <select id="urgence" onchange="preparerProjet()">
-                        <option value="Standard">Standard (Délai normal)</option>
-                        <option value="Express (Prioritaire)">Express (Traitement prioritaire)</option>
-                    </select>
+                <div>
+                    <h3 style="color:var(--logo-navy); margin-bottom:16px;"><i class="fa-solid fa-calculator" style="color:var(--logo-blue); margin-right:8px;"></i> Simulateur de Devis Instantané</h3>
+                    <div class="form-group">
+                        <label>Quel service souhaitez-vous ?</label>
+                        <select id="serviceType" onchange="calculerEstimation()">
+                            <option value="10">Pack Bureautique / Saisie & Mise en page</option>
+                            <option value="15">Audit & Sécurisation Cybersécurité</option>
+                            <option value="25">Site Web Vitrine Professionnel</option>
+                            <option value="35">Logiciel de Gestion / Shop Manager</option>
+                            <option value="40">Site E-commerce ou Application sur-mesure</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Délai souhaité :</label>
+                        <select id="urgence" onchange="calculerEstimation()">
+                            <option value="1">Standard (Délai normal)</option>
+                            <option value="1.25">Express (Traitement prioritaire)</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="estimate-result" id="resultatDevis">
-                    <p style="color:#e8f3fb; font-size:0.9rem;">Configurez votre besoin ci-dessus.</p>
+                    <p style="color:#e8f3fb; font-size:0.9rem;">Sélectionnez une option pour voir le tarif.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>STARTEK AGENCY</h4>
+                <p>Votre partenaire numérique de confiance à Goma. Ensemble, bâtissons un avenir numérique !</p>
+            </div>
+            <div>
+                <h4>Navigation</h4>
+                <a href="index.html"><i class="fa-solid fa-angle-right"></i> Accueil</a>
+                <a href="apropos.html"><i class="fa-solid fa-angle-right"></i> La Startup</a>
+                <a href="services.html"><i class="fa-solid fa-angle-right"></i> Nos Services</a>
+                <a href="solutions.html"><i class="fa-solid fa-angle-right"></i> Solutions & Devis</a>
+            </div>
+            <div>
+                <h4>Contact Direct</h4>
+                <a href="tel:+243994694707"><i class="fa-solid fa-phone"></i> +243 994 694 707</a>
+                <a href="mailto:startekagency66@gmail.com"><i class="fa-solid fa-envelope"></i> startekagency66@gmail.com</a>
+                <p style="margin-top:8px;"><i class="fa-solid fa-location-dot"></i> Goma, Nord-Kivu, RDC</p>
+            </div>
+        </div>
         <div class="copyright">© 2026 STARTEK AGENCY — Goma, RDC.</div>
     </footer>
     <script src="script.js"></script>
-    <script>preparerProjet();</script>
+    <script>calculerEstimation();</script>
 </body>
 </html>
