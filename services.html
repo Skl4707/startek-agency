@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nos Services | Startek Agency</title>
+    <title>Contact | Startek Agency Goma</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,62 +18,52 @@
         <nav id="mainNav">
             <a href="index.html">Accueil</a>
             <a href="apropos.html">La Startup</a>
-            <a href="services.html" class="active">Services</a>
+            <a href="services.html">Services</a>
             <a href="solutions.html">Solutions & Devis</a>
-            <a href="contact.html" class="nav-cta">Contact</a>
+            <a href="contact.html" class="nav-cta active">Contact</a>
         </nav>
     </header>
 
     <section class="page-hero">
-        <span class="tag">Expertise à 360°</span>
-        <h1>Nos 4 pôles de <span>compétences digitales</span></h1>
-        <p>Un accompagnement complet, de la gestion documentaire quotidienne jusqu'au développement logiciel avancé.</p>
+        <span class="tag">Parlons de votre projet</span>
+        <h1>Contactez l'équipe <span>Startek Agency</span></h1>
+        <p>Nos portes sont ouvertes à Goma. Écrivez-nous ou passez nous voir pour démarrer votre transformation numérique.</p>
     </section>
 
     <section>
-        <div class="grid-2" style="margin-bottom:45px;">
-            <div class="media-card">
-                <img src="bureau.png" alt="Bureautique Startek Agency">
-                <div class="media-caption">
-                    <h3>1. Bureautique Professionnelle</h3>
-                    <p>Saisie de mémoires et rapports, tableaux automatisés Excel, présentations percutantes et assistance administrative.</p>
-                </div>
-            </div>
-            <div class="media-card">
-                <img src="dev.png" alt="Développement Web et Cybersécurité Startek Agency">
-                <div class="media-caption">
-                    <h3>2. Web, Applications & Cybersécurité</h3>
-                    <p>Création de sites web, applications mobiles sur-mesure et protection complète de vos données contre les menaces.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="grid-2" style="margin-bottom:55px;">
-            <div class="card">
+        <div class="grid-2">
+            <div class="box-form">
                 <div>
-                    <div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
-                    <h3>3. Conception de Logiciels & Applications</h3>
-                    <p>Applications Android/iOS et logiciels de bureau sur-mesure : gestion de stock, facturation, suivi de clientèle et automatisation de vos tâches répétitives.</p>
+                    <h3 style="color:var(--logo-navy); margin-bottom:18px;">Envoyer une demande directe</h3>
+                    <form onsubmit="envoyerWhatsApp(event)">
+                        <div class="form-group">
+                            <label>Votre nom ou entreprise *</label>
+                            <input type="text" id="nom" required placeholder="Ex: Jean Mukendi / Boutique Étoile">
+                        </div>
+                        <div class="form-group">
+                            <label>Votre profil</label>
+                            <select id="profil">
+                                <option>Entrepreneur / Commerçant</option>
+                                <option>Étudiant / Chercheur</option>
+                                <option>Entreprise / ONG / Institution</option>
+                                <option>Particulier</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Décrivez brièvement votre besoin *</label>
+                            <textarea id="besoin" rows="5" required placeholder="Ex: Je souhaite créer un site web ou installer un logiciel de gestion..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Envoyer via WhatsApp</button>
+                    </form>
+                </div>
+                <div style="margin-top:20px; padding-top:16px; border-top:1px solid #e2e8f0; font-size:0.92rem; color:var(--muted);">
+                    <p><strong>Disponibilité :</strong> Lundi – Samedi de 08h00 à 18h00 • Assistance digitale 7j/7.</p>
                 </div>
             </div>
-            <div class="card">
-                <div>
-                    <div class="card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-                    <h3>4. Assistance & Analyse en Cybersécurité</h3>
-                    <p>Diagnostic de vulnérabilités, nettoyage et protection contre les virus, sauvegarde sécurisée de vos fichiers critiques et bonnes pratiques numériques.</p>
-                </div>
-            </div>
-        </div>
 
-        <div class="section-head">
-            <h2>Notre Méthode de Travail</h2>
-            <p>Un processus transparent en 4 étapes pour garantir votre satisfaction.</p>
-        </div>
-        <div class="grid-4">
-            <div class="step"><span>Étape 01</span><h4>Diagnostic gratuit</h4><p>Échange sur vos besoins à Goma ou par téléphone.</p></div>
-            <div class="step"><span>Étape 02</span><h4>Proposition claire</h4><p>Devis détaillé et calendrier précis sans surprise.</p></div>
-            <div class="step"><span>Étape 03</span><h4>Conception agile</h4><p>Développement avec validations régulières avec vous.</p></div>
-            <div class="step"><span>Étape 04</span><h4>Livraison & Suivi</h4><p>Mise en service, formation et support technique.</p></div>
+            <div class="poster-frame">
+                <img src="affiche.png" alt="Affiche officielle Startek Agency - Votre partenaire numérique">
+            </div>
         </div>
     </section>
 
@@ -97,7 +87,7 @@
                 <p style="margin-top:8px;">Goma, Nord-Kivu, RDC</p>
             </div>
         </div>
-        <div class="copyright">© 2026 STARTEK AGENCY — Goma, RDC.</div>
+        <div class="copyright">© 2026 STARTEK AGENCY — Ensemble, bâtissons un avenir numérique !</div>
     </footer>
     <script src="script.js"></script>
 </body>
