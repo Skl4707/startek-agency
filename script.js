@@ -3,24 +3,22 @@ function toggleMenu() {
     document.getElementById('mainNav').classList.toggle('open');
 }
 
-// Simulateur de projet (Plafonné à 50 $ maximum)
-function calculerEstimation() {
+// Configurateur de projet (Sans affichage de tarif)
+function preparerProjet() {
     const service = document.getElementById('serviceType');
     const urgence = document.getElementById('urgence');
     const resultat = document.getElementById('resultatDevis');
     if (!service || !resultat) return;
 
-    const prixBase = parseInt(service.value);
-    const coeff = parseFloat(urgence.value);
-    const total = Math.min(Math.round(prixBase * coeff), 50);
-    const nomService = service.options[service.selectedIndex].text;
-    const texteWa = encodeURIComponent(`Bonjour Startek Agency, je souhaite un devis pour : ${nomService} (Estimation : ${total} $)`);
+    const nomService = service.value;
+    const delai = urgence.value;
+    const texteWa = encodeURIComponent(`Bonjour Startek Agency, je souhaite un devis personnalisé pour : ${nomService} (Délai : ${delai}).`);
 
     resultat.innerHTML = `
-        <p style="color:#dbeafe; font-size:0.9rem;">Tarif estimé :</p>
-        <h3 style="color:#ffffff; font-size:2rem; margin:5px 0;">${total} $</h3>
-        <p style="font-size:0.85rem; color:#bfdbfe; margin-bottom:14px;">Accompagnement personnalisé à Goma & support technique inclus.</p>
-        <a href="https://wa.me{texteWa}" target="_blank" class="btn" style="background:#ffffff; color:#1d4ed8; padding:10px 20px; font-size:0.85rem;">Valider ce projet sur WhatsApp</a>
+        <p style="color:#93c5fd; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">Projet sélectionné</p>
+        <h3 style="color:#ffffff; font-size:1.35rem; margin:8px 0;">${nomService}</h3>
+        <p style="font-size:0.9rem; color:#e8f3fb; margin-bottom:16px;">Mode : ${delai} • Étude gratuite et tarification adaptée à votre budget à Goma.</p>
+        <a href="https://wa.me{texteWa}" target="_blank" class="btn" style="background:#ffffff; color:#15204b; padding:11px 22px; font-size:0.9rem;">Recevoir mon offre sur WhatsApp 🚀</a>
     `;
 }
 
