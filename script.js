@@ -14,12 +14,13 @@ function calculerEstimation() {
     const coeff = parseFloat(urgence.value);
     const total = Math.min(Math.round(prixBase * coeff), 50);
     const nomService = service.options[service.selectedIndex].text;
+    const texteWa = encodeURIComponent(`Bonjour Startek Agency, je souhaite un devis pour : ${nomService} (Estimation : ${total} $)`);
 
     resultat.innerHTML = `
-        <p style="color:#e0f2fe; font-size:0.9rem;">Tarif estimé :</p>
+        <p style="color:#dbeafe; font-size:0.9rem;">Tarif estimé :</p>
         <h3 style="color:#ffffff; font-size:2rem; margin:5px 0;">${total} $</h3>
-        <p style="font-size:0.85rem; color:#bae6fd; margin-bottom:14px;">Accompagnement personnalisé à Goma & support technique inclus.</p>
-        <a href="https://wa.me{encodeURIComponent(nomService)}%20(Estimation%20:%20${total}$)" target="_blank" class="btn" style="background:#ffffff; color:#0284c7; padding:10px 20px; font-size:0.85rem;">Valider ce projet sur WhatsApp</a>
+        <p style="font-size:0.85rem; color:#bfdbfe; margin-bottom:14px;">Accompagnement personnalisé à Goma & support technique inclus.</p>
+        <a href="https://wa.me{texteWa}" target="_blank" class="btn" style="background:#ffffff; color:#1d4ed8; padding:10px 20px; font-size:0.85rem;">Valider ce projet sur WhatsApp</a>
     `;
 }
 
@@ -29,6 +30,6 @@ function envoyerWhatsApp(event) {
     const nom = document.getElementById('nom').value;
     const profil = document.getElementById('profil').value;
     const besoin = document.getElementById('besoin').value;
-    const message = `Bonjour Startek Agency ! Je suis ${nom} (${profil}). Voici mon besoin : ${besoin}`;
-    window.open(`https://wa.me{encodeURIComponent(message)}`, '_blank');
+    const message = encodeURIComponent(`Bonjour Startek Agency ! Je suis ${nom} (${profil}). Voici mon besoin : ${besoin}`);
+    window.open(`https://wa.me{message}`, '_blank');
 }
