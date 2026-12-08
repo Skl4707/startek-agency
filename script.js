@@ -3,22 +3,24 @@ function toggleMenu() {
     document.getElementById('mainNav').classList.toggle('open');
 }
 
-// Configurateur de projet (Sans affichage de tarif)
-function preparerProjet() {
+// Simulateur de projet avec affichage du prix (plafonné à 50 $ max)
+function calculerEstimation() {
     const service = document.getElementById('serviceType');
     const urgence = document.getElementById('urgence');
     const resultat = document.getElementById('resultatDevis');
     if (!service || !resultat) return;
 
-    const nomService = service.value;
-    const delai = urgence.value;
-    const texteWa = encodeURIComponent(`Bonjour Startek Agency, je souhaite un devis personnalisé pour : ${nomService} (Délai : ${delai}).`);
+    const prixBase = parseInt(service.value);
+    const coeff = parseFloat(urgence.value);
+    const total = Math.min(Math.round(prixBase * coeff), 50);
+    const nomService = service.options[service.selectedIndex].text;
+    const texteWa = encodeURIComponent(`Bonjour Startek Agency, je souhaite un devis pour : ${nomService} (Estimation : ${total} $)`);
 
     resultat.innerHTML = `
-        <p style="color:#93c5fd; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">Projet sélectionné</p>
-        <h3 style="color:#ffffff; font-size:1.35rem; margin:8px 0;">${nomService}</h3>
-        <p style="font-size:0.9rem; color:#e8f3fb; margin-bottom:16px;">Mode : ${delai} • Étude gratuite et tarification adaptée à votre budget à Goma.</p>
-        <a href="https://wa.me{texteWa}" target="_blank" class="btn" style="background:#ffffff; color:#15204b; padding:11px 22px; font-size:0.9rem;">Recevoir mon offre sur WhatsApp 🚀</a>
+        <p style="color:#93c5fd; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px;">Tarif estimé</p>
+        <h3 style="color:#ffffff; font-size:2.2rem; margin:6px 0;">${total} $</h3>
+        <p style="font-size:0.88rem; color:#e8f3fb; margin-bottom:16px;">Accompagnement personnalisé à Goma & support technique inclus.</p>
+        <a href="https://wa.me{texteWa}" target="_blank" class="btn" style="background:#38bdf8; color:#09122c; padding:11px 22px; font-size:0.9rem;"><i class="fa-brands fa-whatsapp"></i> Valider ce projet sur WhatsApp</a>
     `;
 }
 
