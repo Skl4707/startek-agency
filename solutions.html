@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solutions & Devis | Startek Agency</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="brand">
+            <img src="logo.png" alt="Logo Startek Agency">
+            <span>STARTEK AGENCY <small>INNOVER • DÉVELOPPER • PROTÉGER</small></span>
+        </a>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <nav id="mainNav">
+            <a href="index.html">Accueil</a>
+            <a href="apropos.html">La Startup</a>
+            <a href="services.html">Services</a>
+            <a href="solutions.html" class="active">Solutions & Devis</a>
+            <a href="contact.html" class="nav-cta">Contact</a>
+        </nav>
+    </header>
+
+    <section class="page-hero">
+        <span class="tag">Innovation & Tarifs</span>
+        <h1>Nos solutions phares & <span>Simulateur de projet</span></h1>
+        <p>Découvrez nos produits prêts à déployer et estimez le budget de votre projet en quelques secondes.</p>
+    </section>
+
+    <section>
+        <div class="grid-2">
+            <div class="card" style="border-top:5px solid var(--cyan);">
+                <span class="tag" style="margin-bottom:10px;">⭐ Produit Phare</span>
+                <h3>Shop Manager — Gestion Commerciale</h3>
+                <p style="margin:12px 0;">Notre solution dédiée aux boutiques, dépôts et commerces de Goma pour piloter leur activité sans erreur :</p>
+                <ul style="margin-left:20px; color:var(--muted); margin-bottom:20px;">
+                    <li>Suivi des entrées et sorties de stock en temps réel</li>
+                    <li>Édition rapide des reçus et factures clients</li>
+                    <li>Calcul automatique des bénéfices journaliers</li>
+                    <li>Fonctionne même sans connexion internet permanente</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary">Demander une démonstration</a>
+            </div>
+
+            <div class="box-form">
+                <h3 style="color:var(--navy); margin-bottom:15px;">🧮 Simulateur de Devis Instantané</h3>
+                <div class="form-group">
+                    <label>Quel service souhaitez-vous ?</label>
+                    <select id="serviceType" onchange="calculerEstimation()">
+                        <option value="25">Pack Bureautique / Saisie & Mise en page</option>
+                        <option value="150">Site Web Vitrine Professionnel</option>
+                        <option value="300">Site E-commerce / Plateforme sur-mesure</option>
+                        <option value="250">Logiciel de Gestion / Application Mobile</option>
+                        <option value="50">Audit & Sécurisation Cybersécurité</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Délai souhaité :</label>
+                    <select id="urgence" onchange="calculerEstimation()">
+                        <option value="1">Standard (Délai normal)</option>
+                        <option value="1.25">Express (Prioritaire)</option>
+                    </select>
+                </div>
+                <div class="estimate-result" id="resultatDevis">
+                    <p style="color:#94a3b8; font-size:0.9rem;">Sélectionnez une option pour voir l'estimation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="copyright">© 2026 STARTEK AGENCY — Goma, RDC.</div>
+    </footer>
+    <script src="script.js"></script>
+    <script>calculerEstimation();</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Startek Agency Goma</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="brand">
+            <img src="logo.png" alt="Logo Startek Agency">
+            <span>STARTEK AGENCY <small>INNOVER • DÉVELOPPER • PROTÉGER</small></span>
+        </a>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+        <nav id="mainNav">
+            <a href="index.html">Accueil</a>
+            <a href="apropos.html">La Startup</a>
+            <a href="services.html">Services</a>
+            <a href="solutions.html">Solutions & Devis</a>
+            <a href="contact.html" class="nav-cta active">Contact</a>
+        </nav>
+    </header>
+
+    <section class="page-hero">
+        <span class="tag">Parlons de votre projet</span>
+        <h1>Contactez l'équipe <span>Startek Agency</span></h1>
+        <p>Nos portes sont ouvertes à Goma. Écrivez-nous ou passez nous voir pour démarrer votre transformation numérique.</p>
+    </section>
+
+    <section>
+        <div class="grid-2">
+            <div class="box-form">
+                <h3 style="color:var(--navy); margin-bottom:18px;">Envoyer une demande directe</h3>
+                <form onsubmit="envoyerWhatsApp(event)">
+                    <div class="form-group">
+                        <label>Votre nom ou entreprise *</label>
+                        <input type="text" id="nom" required placeholder="Ex: Jean Mukendi / Boutique Étoile">
+                    </div>
+                    <div class="form-group">
+                        <label>Votre profil</label>
+                        <select id="profil">
+                            <option>Entrepreneur / Commerçant</option>
+                            <option>Étudiant / Chercheur</option>
+                            <option>Entreprise / ONG / Institution</option>
+                            <option>Particulier</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Décrivez brièvement votre besoin *</label>
+                        <textarea id="besoin" rows="4" required placeholder="Ex: Je souhaite créer un site web ou installer un logiciel de gestion..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Envoyer via WhatsApp 🚀</button>
+                </form>
+            </div>
+
+            <div class="card" style="background:var(--navy); color:var(--white);">
+                <h3 style="color:var(--cyan); margin-bottom:20px;">Nos Coordonnées à Goma</h3>
+                <p style="margin-bottom:15px;"><strong>📞 Téléphone & WhatsApp :</strong><br>+243 994 694 707</p>
+                <p style="margin-bottom:15px;"><strong>📧 Adresse Email :</strong><br>startekagency66@gmail.com</p>
+                <p style="margin-bottom:15px;"><strong>📍 Localisation :</strong><br>Goma, Province du Nord-Kivu, RDC</p>
+                <p style="margin-bottom:20px;"><strong>🕒 Disponibilité :</strong><br>Lundi – Samedi : 08h00 à 18h00<br>Assistance digitale : 7j/7</p>
+                <a href="https://wa.me" target="_blank" class="btn btn-primary">Ouvrir WhatsApp maintenant</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="copyright">© 2026 STARTEK AGENCY — Ensemble, bâtissons un avenir numérique !</div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
